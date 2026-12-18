@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinema e memória da Primeira Guerra Mundial</title>
+  <meta name="description" content="Exposição digital interativa baseada no TNT Cinema e memória da Primeira Guerra Mundial.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="hero">
+    <div class="hero__inner">
+      <p class="eyebrow">Trajeto Narrativo Temático</p>
+      <h1>Cinema e memória da Primeira Guerra Mundial</h1>
+      <p class="lead">
+        Exposição digital interativa para explorar objetos culturais, interpretações curatoriais,
+        articulações narrativo-curatoriais e fontes documentais.
+      </p>
+      <div class="hero__actions">
+        <a class="button button--primary" href="#objetos">Explorar objetos</a>
+        <a class="button button--secondary" href="#grafo">Ver grafo</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="topnav" aria-label="Seções da exposição">
+    <a href="#visao-geral">Visão geral</a>
+    <a href="#objetos">Objetos</a>
+    <a href="#articulacoes">Articulações</a>
+    <a href="#grafo">Grafo</a>
+    <a href="#pesquisa">Pesquisa</a>
+  </nav>
+
+  <main id="conteudo" class="layout">
+    <section id="visao-geral" class="panel panel--intro">
+      <div class="panel__header">
+        <h2>Caracterização do TNT</h2>
+        <p class="muted">Carregada a partir de <code>TNT.csv</code>.</p>
+      </div>
+      <div id="tnt-overview" class="prose"></div>
+    </section>
+
+    <section id="objetos" class="panel">
+      <div class="panel__header">
+        <h2>Objetos culturais</h2>
+        <p class="muted">Navegação sequencial e leitura integral das interpretações curatoriais.</p>
+      </div>
+      <div class="split">
+        <aside class="sidebar">
+          <div class="sidebar__block">
+            <h3>Sequência cronológica</h3>
+            <div id="object-nav" class="stack"></div>
+          </div>
+          <div class="sidebar__block">
+            <h3>Articulações do objeto</h3>
+            <div id="object-links" class="stack"></div>
+          </div>
+        </aside>
+        <article class="detail" id="object-detail" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <section id="articulacoes" class="panel">
+      <div class="panel__header">
+        <h2>Articulações narrativo-curatoriais</h2>
+        <p class="muted">Navegação não linear com justificativas e proveniência.</p>
+      </div>
+      <div class="articulation-tools">
+        <label class="field">
+          <span>Filtrar por texto</span>
+          <input id="articulation-search" type="search" placeholder="Busca por id, tipo, objetos ou palavras da justificativa">
+        </label>
+        <div class="chips" id="articulation-type-filters" aria-label="Filtros por tipo de articulação"></div>
+      </div>
+      <div class="split">
+        <aside class="sidebar">
+          <div id="articulation-list" class="stack"></div>
+          <div class="example-card">
+            <h3>Exemplo de exploração semântica</h3>
+            <p class="muted">Três articulações entre <em>LEST WE FORGET</em> e <em>Blockade... und U-Boot-Krieg</em>.</p>
+            <div id="semantic-example" class="stack"></div>
+          </div>
+        </aside>
+        <article class="detail" id="articulation-detail" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <section id="grafo" class="panel">
+      <div class="panel__header">
+        <h2>Grafo interativo</h2>
+        <p class="muted">Visão simplificada e visão expandida, com filtros e fragmentos por seleção.</p>
+      </div>
+
+      <div class="graph-controls">
+        <div class="segmented" role="tablist" aria-label="Modalidades do grafo">
+          <button id="mode-simple" class="segmented__button is-active" type="button">Visão simplificada</button>
+          <button id="mode-expanded" class="segmented__button" type="button">Visão expandida</button>
+        </div>
+
+        <div class="graph-actions">
+          <button id="graph-reset" class="button button--secondary" type="button">Mostrar tudo</button>
+        </div>
+      </div>
+
+      <div class="graph-layout">
+        <aside class="sidebar">
+          <div class="sidebar__block">
+            <h3>Seleção de objetos</h3>
+            <div id="graph-object-selection" class="stack"></div>
+          </div>
+          <div class="sidebar__block">
+            <h3>Filtros por tipo</h3>
+            <div id="graph-type-filters" class="chips" aria-label="Filtros do grafo por tipo de articulação"></div>
+          </div>
+          <div class="sidebar__block">
+            <h3>Legenda</h3>
+            <div id="graph-legend" class="legend"></div>
+          </div>
+          <div class="sidebar__block">
+            <h3>Detalhes do grafo</h3>
+            <div id="graph-hint" class="prose small"></div>
+          </div>
+        </aside>
+        <div class="graph-pane">
+          <div id="graph-canvas" class="graph-canvas" role="img" aria-label="Grafo interativo"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pesquisa" class="panel">
+      <div class="panel__header">
+        <h2>Pesquisa e documentação</h2>
+        <p class="muted">Base documental, diagrama conceitual e notas de dependência.</p>
+      </div>
+      <div class="research-grid">
+        <div class="research-card prose">
+          <h3>Identificação científica</h3>
+          <p><strong>Cinema e memória da Primeira Guerra Mundial</strong></p>
+          <p><strong>Versão 1.0</strong> — Interface fundamentada em planilhas curatoriais e documentação em Markdown.</p>
+          <p><strong>Concepção e desenvolvimento da interface:</strong> Daniela Lucas da Silva Lemos.</p>
+          <p><strong>Pesquisa e fundamentação científico-conceitual:</strong> Daniela Lucas da Silva Lemos e Matheus Bono Canuto.</p>
+          <p><strong>Supervisão do pós-doutorado:</strong> Renato Rocha Souza — Universidade de Viena.</p>
+          <p><strong>Vinculação institucional:</strong> Universidade Federal do Espírito Santo (UFES).</p>
+          <p><strong>Laboratório de pesquisa:</strong> <a href="https://cidatlab.ufes.br/" target="_blank" rel="noopener noreferrer">Cidat Lab – Laboratório de Ciência da Informação, Dados e Tecnologia (UFES)</a>.</p>
+          <p><strong>Contexto científico:</strong> Produto tecnológico desenvolvido no âmbito da pesquisa de pós-doutorado realizada na Universidade de Viena, em articulação com pesquisas desenvolvidas no Cidat Lab e no PPGCI/UFES.</p>
+          <p><strong>Financiamento:</strong> O presente trabalho foi realizado com apoio da Fundação de Amparo à Pesquisa e Inovação do Espírito Santo (Fapes) – Termo de Outorga nº 1129/2025.</p>
+          <img src="fontes/fapes-goves.webp" alt="FAPES e Governo do Estado do Espírito Santo — Secretaria da Ciência, Tecnologia, Inovação e Educação Profissional" width="2048" height="490" style="display:block;width:100%;height:auto;background:#fff;margin:12px 0;">
+          <p><strong>Ano:</strong> 2026.</p>
+          <p><strong>Repositório científico:</strong> <a href="https://github.com/CientistaSemNome/tnt-materials" target="_blank" rel="noopener noreferrer">TNT Materials — GitHub</a>.</p>
+        </div>
+        <div class="research-card prose">
+          <h3>Informações pertinentes do README</h3>
+          <ul>
+            <li>11 objetos culturais, 11 interpretações curatoriais e 39 articulações narrativo-curatoriais.</li>
+            <li>Corpus de 7.748 registros da Europeana.</li>
+            <li>Organização em TBox, CBox e ABox em RDF/Turtle.</li>
+            <li>Leitura narrativa em Markdown e planilhas de dados curados.</li>
+            <li>Material concebido como recorte intencional do repositório original.</li>
+          </ul>
+        </div>
+        <div class="research-card">
+          <h3>Diagrama conceitual ontológico</h3>
+          <img class="diagram" src="fontes/Diagrama%20TNT%20artigo.png" alt="Diagrama TNT artigo">
+        </div>
+        <div class="research-card prose">
+          <h3>Dependência local incorporada</h3>
+          <p><strong>Cytoscape.js v3.30.4</strong> — licença MIT.</p>
+          <p>Obtida de <code>https://unpkg.com/cytoscape@3.30.4/</code> e armazenada localmente em <code>vendor/cytoscape.min.js</code>.</p>
+          <p>A licença completa está preservada em <code>vendor/cytoscape.LICENSE.txt</code>.</p>
+          <p>Aplicação web estática, executada diretamente no navegador.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p id="load-status">Carregando dados...</p>
+    <p class="muted">Aplicação web estática, sem processamento dos dados curatoriais por serviços externos de inteligência artificial durante sua utilização.</p>
+  </footer>
+
+  <script src="vendor/cytoscape.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
